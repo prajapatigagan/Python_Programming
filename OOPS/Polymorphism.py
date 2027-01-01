@@ -38,3 +38,34 @@ class B(A):
 obj=B("Gagan")
 obj.sound()        
 
+
+
+# Method OverLoading
+class Calculator:
+
+    def add(self, a, b=0, c=0):
+        print(a + b + c)
+
+
+c1 = Calculator()
+
+c1.add(10, 20)
+c1.add(10, 20, 30)
+c1.add(10)
+
+
+# Operator Overloading
+class Number:
+    def __init__(self, value):
+        self.value = value
+
+    def __add__(self, other):
+        return self.value + other.value
+
+
+n1 = Number(10)
+n2 = Number(20)
+
+result = n1 + n2
+
+print(result)
