@@ -144,3 +144,52 @@ B1.show2()
 
 print("\nClass C:")
 C1.show3()
+
+
+# Hybrid Inheritance
+
+class A:
+    def __init__(self, Name, **kwargs):
+        super().__init__(**kwargs)
+        self.Name = Name
+
+    def show1(self):
+        print("Name:", self.Name)
+
+
+class B(A):
+    def __init__(self, Age, **kwargs):
+        super().__init__(**kwargs)
+        self.Age = Age
+
+    def show2(self):
+        print("Age:", self.Age)
+
+
+class C(A):
+    def __init__(self, city, **kwargs):
+        super().__init__(**kwargs)
+        self.city = city
+
+    def show3(self):
+        print("City:", self.city)
+
+
+class D(B, C):
+    def __init__(self, Name, Age, city):
+        super().__init__(
+            Age=Age,
+            city=city,
+            Name=Name
+        )
+
+    def show4(self):
+        self.show1()
+        self.show2()
+        self.show3()
+        print("I am Hybrid Inheritance")
+
+
+D1 = D("Gagan", 22, "Jhansi")
+
+D1.show4()
